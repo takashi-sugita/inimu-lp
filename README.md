@@ -49,13 +49,13 @@ AIに参照資料を渡すことで実装の出発点を作りやすくなる一
 ## 関連資料
 
 - `docs/`  
-  ①企画提案書：[inimu_proposal_v1_2.html](docs/inimu_proposal_v1_2.html)  
-  ②マーケットリサーチ：[inimu_market_research_v1_3.html](docs/inimu_market_research_v1_3.html)  
-  ③ペルソナシート：[inimu_persona_sheet_v1_1.html](docs/inimu_persona_sheet_v1_1.html)  
-  ④サイトマップ：[inimu_sitemap_v1_0.html](docs/inimu_sitemap_v1_0.html)  
-  ⑥デザインガイドライン：[inimu_design_guideline_v1_1.html](docs/inimu_design_guideline_v1_1.html)
+  ①企画提案書：inimu_proposal_v1_2.html  
+  ②マーケットリサーチ：inimu_market_research_v1_3.html  
+  ③ペルソナシート：inimu_persona_sheet_v1_1.html  
+  ④サイトマップ：inimu_sitemap_v1_0.html  
+  ⑥デザインガイドライン：inimu_design_guideline_v1_1.html
 - `inimu_wireframe/`  
-  ⑤ワイヤーフレーム：[wireframe_v1_0.html](inimu_wireframe/wireframe_v1_0.html)
+  ⑤ワイヤーフレーム：wireframe_v1_0.html
 
 ## 注意事項
 

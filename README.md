@@ -55,7 +55,7 @@ AIに参照資料を渡すことで実装の出発点を作りやすくなる一
   ④サイトマップ：inimu_sitemap_v1_0.docx  
   ⑥デザインガイドライン：inimu_design_guideline_v1_1.docx
 - `inimu_wireframe/images/wireframe`  
-  ⑤ワイヤーフレーム
+  ⑤ワイヤーフレーム：LMS成果物よりFigamリンク共有済み
 
 ## 注意事項
 

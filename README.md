@@ -1,6 +1,6 @@
-# inimu 香りづくり体験（卒業制作）
+# inimu Landing Page（卒業制作）
 
-浅草の香りづくりワークショップを紹介する、職業訓練の卒業制作として作成した架空のLPです。**実在のinimu店舗・サービスとは関係ありません。実際の予約は受け付けていません。**
+フレグランス専門店「inimu」のワークショップを紹介する架空のLPです。**実在のサービスとは内容が異なり本ページでの予約は受け付けていません。**
 
 ## 画面と技術構成
 
@@ -48,8 +48,14 @@ AIに参照資料を渡すことで実装の出発点を作りやすくなる一
 
 ## 関連資料
 
-- `docs/`：企画提案書、マーケットリサーチ、ペルソナシート、サイトマップ、デザインガイドラインのHTML版
-- `inimu_wireframe/`：ワイヤーフレーム関連ファイル
+- `docs/`
+  - ①企画提案書：[inimu_proposal_v1_2.html](docs/inimu_proposal_v1_2.html)
+  - ②マーケットリサーチ：[inimu_market_research_v1_3.html](docs/inimu_market_research_v1_3.html)
+  - ③ペルソナシート：[inimu_persona_sheet_v1_1.html](docs/inimu_persona_sheet_v1_1.html)
+  - ④サイトマップ：[inimu_sitemap_v1_0.html](docs/inimu_sitemap_v1_0.html)
+  - ⑥デザインガイドライン：[inimu_design_guideline_v1_1.html](docs/inimu_design_guideline_v1_1.html)
+- `inimu_wireframe/`
+  - ⑤ワイヤーフレーム：[wireframe_v1_0.html](inimu_wireframe/wireframe_v1_0.html)
 
 ## 注意事項
 

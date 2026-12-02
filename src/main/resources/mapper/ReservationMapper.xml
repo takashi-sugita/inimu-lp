@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inimu.mapper.ReservationMapper">
+    <sql id="joinedColumns">
+        r.id, r.workshop_id, w.name AS workshop_name, r.`date`, r.`time`, r.people,
+        r.name, r.email, r.draft_token, r.version, r.created_at, r.updated_at
+    </sql>
+    <insert id="insert" parameterType="com.inimu.entity.Reservation" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO reservations (workshop_id, `date`, `time`, people, name, email, draft_token)
+        VALUES (#{workshopId}, #{date}, #{time}, #{people}, #{name}, #{email}, #{draftToken})
+    </insert>
+    <select id="findById" resultType="com.inimu.entity.Reservation">
+        SELECT <include refid="joinedColumns"/> FROM reservations r JOIN workshops w ON w.id = r.workshop_id WHERE r.id = #{id}
+    </select>
+    <select id="findByDraftToken" resultType="com.inimu.entity.Reservation">
+        SELECT <include refid="joinedColumns"/> FROM reservations r JOIN workshops w ON w.id = r.workshop_id WHERE r.draft_token = #{draftToken}
+    </select>
+    <!-- 更新失敗後の存在確認は現在読み取りとし、古いスナップショットを避ける。 -->
+    <select id="findByIdForUpdate" resultType="com.inimu.entity.Reservation" flushCache="true">
+        SELECT id, workshop_id, `date`, `time`, people, name, email, draft_token, version, created_at, updated_at
+        FROM reservations WHERE id = #{id} FOR UPDATE
+    </select>
+    <select id="search" resultType="com.inimu.entity.Reservation">
+        SELECT <include refid="joinedColumns"/> FROM reservations r JOIN workshops w ON w.id = r.workshop_id
+        <where>
+            <if test="id != null">AND r.id = #{id}</if>
+            <if test="date != null">AND r.`date` = #{date}</if>
+        </where>
+        ORDER BY
+        <choose>
+            <when test="sort == 'date'">r.`date` <choose><when test="direction == 'asc'">ASC</when><otherwise>DESC</otherwise></choose>, r.`time` <choose><when test="direction == 'asc'">ASC</when><otherwise>DESC</otherwise></choose></when>
+            <otherwise>r.created_at <choose><when test="direction == 'asc'">ASC</when><otherwise>DESC</otherwise></choose></otherwise>
+        </choose>, r.id DESC
+    </select>
+    <update id="update" parameterType="com.inimu.entity.Reservation">
+        UPDATE reservations SET `date` = #{date}, `time` = #{time}, people = #{people}, name = #{name},
+            email = #{email}, version = version + 1, updated_at = CURRENT_TIMESTAMP
+        WHERE id = #{id} AND version = #{version}
+    </update>
+    <delete id="delete">DELETE FROM reservations WHERE id = #{id} AND version = #{version}</delete>
+</mapper>

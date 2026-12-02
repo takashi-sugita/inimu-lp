@@ -85,3 +85,5 @@ footer .footer-bottom p{white-space:normal;font-size:12px}
 @media(max-width:760px){footer .footer-bottom p{white-space:nowrap;font-size:min(12px,2.3vw)}}
 
 @media(max-width:760px){.form-page .center{white-space:nowrap;font-size:clamp(16px,4.8vw,24px)}}
+
+[aria-disabled="true"], button:disabled { opacity: .55; cursor: not-allowed; }

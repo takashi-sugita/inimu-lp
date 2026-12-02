@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: inimu
+  # VS CodeのRUNなどローカル起動時に、Composeと同じ設定を読み込む。
+  # OS環境変数はこのファイルより優先される。Dockerイメージには含めない。
+  config:
+    import: optional:file:./.env[.properties]
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:${MYSQL_DATABASE:inimu_db}}?connectionTimeZone=Asia/Tokyo&forceConnectionTimeZoneToSession=true
+    username: ${DB_USERNAME:${MYSQL_USER}}
+    password: ${DB_PASSWORD:${MYSQL_PASSWORD}}
+    hikari:
+      initialization-fail-timeout: 1
+  sql:
+    init:
+      mode: never
+  jackson:
+    mapper:
+      allow-coercion-of-scalars: false
+    deserialization:
+      accept-float-as-int: false
+  web:
+    resources:
+      cache:
+        period: 0
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: lax
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true

@@ -1,5 +1,116 @@
 # inimu Landing Page（卒業制作）
 
+## バックエンド開発
+
+既存の架空LPに体験情報表示、予約入力・確認・登録と管理者向け予約管理を追加した学習用デモです。予約は学習用MySQLに保存されます。実店舗の予約、決済、メール・SMS送信は行いません。個人情報を入力せず、サンプル情報をご利用ください。
+
+### 構成と機能
+
+ブラウザ → Spring Security → Spring Boot REST API → Service → MyBatis → MySQL。Java 21、Spring Boot 3.5.16、MyBatis Spring Boot Starter 3.0.5、MySQL 8.0.44、Maven 3.9.11（Dockerビルド時）を使用します。確認したDocker Composeはv5.5.1です。
+
+- F-001〜008：体験情報、予約入力、サンプル生成、検証、確認・修正、登録・完了。
+- F-009〜016：管理者ログイン・ログアウト、一覧・詳細・更新・削除、ID・希望日検索、登録日時・希望日時ソート。
+- F-019：既存LPのFAQ、メニュー、演出、架空サイトの注意表示。
+- F-017（ページネーション）・F-018（CSV出力）は今回の対象外です。
+
+サンプルはJST翌日〜30日後、10:30〜17:00の30分刻み、1〜10名、架空名、`demo-`＋8桁の16進数＋`@example.com`を生成します。通常入力は生成範囲に制限されません。生成ボタンだけでは通信・DB登録を行いません。確認情報はサーバーセッションに保存し、確定時にDB登録します。
+
+ルートのHTML・CSS・JS・画像を原本として、Mavenビルド時にSpring Bootへコピーします。管理画面のHTMLは `src/main/resources/admin/` に置き、認可されたURLから配信します。GitHub PagesにはJava・DBがないためAPIと管理者ログインは動作せず、体験情報を取得できない場合は予約ボタンが無効になります。Pages上の管理者ログインリンクも利用できません。
+
+### 主なディレクトリ
+
+- `src/main/java/`：API、認証、サービス、DBアクセス。
+- `src/main/resources/`：アプリ設定、SQLマッピング、管理画面。
+- `db/`：初回起動時のスキーマと初期データ。
+- `tests/`、`src/test/`：JavaScript・HTTP・Javaなどのテスト。
+- `docs/`：設計資料、API仕様、最終確認、テスト報告。
+- ルートのHTML、`css/`、`js/`、画像：既存LPと予約画面の原本。
+
+### 環境変数
+
+Docker Desktopを起動し、まだ `.env` がない場合のみ次を実行して、各値をローカル用の値に変更します。既存の `.env` は上書きしません。`.env` はGit管理外です。
+
+VS Codeからの起動では `.env` をJavaのプロパティ形式としても読み込みます。各値は `.env.example` のように引用符で囲まず `KEY=value` とし、パスワードには英数字・ハイフン・アンダースコアなどを使用してください。OS環境変数を明示した場合はそちらが優先されます。
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+| 変数 | 用途 |
+|---|---|
+| MYSQL_DATABASE | DB名。初期SQLに合わせ `inimu_db` |
+| MYSQL_USER / MYSQL_PASSWORD | アプリ用DBユーザーとパスワード。ユーザー名は英数字・アンダースコア |
+| MYSQL_ROOT_PASSWORD | MySQL初期設定用のrootパスワード |
+| ADMIN_USERNAME / ADMIN_PASSWORD | 管理者が0件の場合に登録する初期IDとパスワード |
+
+管理者が1件でも存在すれば無効なアカウントを含め追加・上書きしません。IDは1〜64文字で大小文字を区別し、パスワードは1〜72 UTF-8バイトです。DBのユーザー名・パスワードは初回初期化時に作成されるため、その後に `.env` だけを変更してもDB内の資格情報は変わりません。
+
+### 起動方式A：Docker Compose
+
+```powershell
+docker compose up -d --build
+docker compose ps
+docker compose logs -f app
+```
+
+ログ表示の終了は Ctrl+C です。一般画面は `http://localhost:8080/`、管理画面は `http://localhost:8080/admin/login` です。管理者IDとパスワードは上記環境変数の値を使用します。公開ポートはlocalhostに限定します。
+
+```powershell
+docker compose stop
+```
+
+停止時も開発DBのDockerボリュームは保持されます。DBの初期SQLは**新規ボリュームの初回起動時のみ** `db/schema.sql` → `db/data.sql` の順で実行され、既存DBでは再実行されません。初期化やボリューム削除は保存データを失うため、必要性と対象を確認してから実施してください。
+
+### 起動方式B：VS CodeのRUNボタン
+
+Java 21とVS CodeのJava拡張を用意します。Dockerのアプリが起動中なら、8080番の競合を避けるためアプリだけ停止し、DBを起動します。
+
+```powershell
+docker compose stop app
+docker compose up -d db
+docker compose ps
+```
+
+DBがhealthyになったら、プロジェクトフォルダーを開いたVS Codeで `src/main/java/com/inimu/InimuApplication.java` のRUNを使います。プロジェクト直下の `.env` をJavaが読み込み、DBユーザー名とパスワードは `MYSQL_USER`・`MYSQL_PASSWORD` を使用します。VS Codeを閉じたり、外部PowerShellで環境変数を設定したりする必要はありません。利用者がRUN起動から予約登録・管理画面での確認まで実ブラウザで確認済みです。終了時はVS Codeの停止操作でJavaを止め、必要に応じて `docker compose stop db` でDBを停止します。DBボリュームは保持されます。
+
+### APIとテスト
+
+API一覧、リクエスト・レスポンス、CSRF・認証、検証条件は [docs/api-specification.md](docs/api-specification.md)、実施結果・制約は [docs/test-report.md](docs/test-report.md)、設計との照合は [docs/final-review.md](docs/final-review.md) を参照してください。
+
+```powershell
+# Java / MockMvc / MySQL。開発DBとは別の一時MySQLを使用。
+docker compose -p inimu-mapper-test -f compose.test.yaml run --rm tests
+
+# JavaScript（Node.js 18以降）
+node --test tests/sample-generator.test.cjs tests/reserve-ui.test.cjs tests/booking-flow.test.cjs tests/plan-ui.test.cjs tests/admin-ui.test.cjs
+```
+
+HTTP結合テストは `docker compose -p inimu-mapper-test -f compose.test.yaml up -d --build browser-app` で専用アプリを起動してから、`powershell -NoProfile -ExecutionPolicy Bypass -File tests/step10-api.ps1` と `powershell -NoProfile -ExecutionPolicy Bypass -File tests/step11-api.ps1` を実行します。専用アプリはlocalhost:18080を使用します。一時DBは停止すると初期化され、開発DBとは別です。
+
+初期データの再起動テストは専用の名前付きボリュームを使います。初回は対象プロジェクト・ボリュームが未使用であることを確認してください。テストは専用DBだけを再起動し、ボリュームは削除しません。
+
+```powershell
+docker compose -p inimu-init-check -f compose.init-test.yaml up -d --wait
+powershell -NoProfile -ExecutionPolicy Bypass -File tests/init-restart.ps1
+```
+
+F003-10・19は上記の専用アプリ起動後、`powershell -NoProfile -ExecutionPolicy Bypass -File tests/f003-db-check.ps1` を実行します。模擬DOMと実HTTP・専用DBを組み合わせ、Node.js 22のDockerイメージを使用します。
+
+性能測定は専用の一時DBに100件を投入し、localhost:18081を使用します。
+
+```powershell
+docker compose -p inimu-mapper-test -f compose.test.yaml build browser-app
+docker compose -p inimu-performance -f compose.performance.yaml up -d --wait
+powershell -NoProfile -ExecutionPolicy Bypass -File tests/performance.ps1
+```
+
+### よくある問題
+
+- 8080が使用中：DockerアプリとVS CodeのJavaを同時に起動していないか確認する。
+- DB接続エラー：Docker Desktop、`docker compose ps` のDB状態、プロジェクト直下の `.env` と既存DB側の資格情報を確認する。別途 `DB_USERNAME` や `DB_PASSWORD` がOS環境変数に設定されていると、そちらが優先される。
+- 管理者ログイン失敗：初期登録後に環境変数だけを変更してもDBの管理者は変更されない。5回失敗後は同一ID・送信元で15分間制限される。
+- GitHub Pagesで体験情報を取得できない：Pagesは静的配信のためバックエンドを起動できない。ローカルのSpring Bootから確認する。
+
 フレグランス専門店「inimu」のワークショップを紹介する架空のLPです。**実在のサービスとは内容が異なり本ページでの予約は受け付けていません。**
 
 ## 画面と技術構成
@@ -10,11 +121,14 @@
 - `complete.html`：操作完了デモ
 - `css/style.css`：基本スタイル・予約画面など
 - `css/lp.css`：LP用の追加スタイル
-- `js/main.js`：メニュー開閉と予約デモの処理
+- `js/main.js`：メニュー開閉と予約APIとの連携
+- `js/admin.js`：管理画面の認証・予約管理APIとの連携
+- `src/main/resources/admin/`：認可された画面URLから配信する管理画面
+- `js/sample-generator.js`：JST翌日〜30日後、10:30〜17:00の30分刻み、1〜10名、架空名、demo-8桁の16進数@example.comを生成
 - `js/site-notice.js`：架空サイトの確認ダイアログ
 - `js/concept-motion.js`、`js/flow-motion.js`、`js/section-motion.js`：画面演出
 
-> 予約情報はブラウザの `sessionStorage` に一時保存するデモです。DB登録・メール送信・実店舗への予約は行いません。個人情報を入力せず、フォームの「サンプル情報を入力」を利用してください。
+> 予約確認情報はサーバーセッションに保存され、確定時に学習用DBに登録されます。メール送信・実店舗への予約は行いません。個人情報を入力せず、フォームの「サンプル情報を入力」を利用してください。
 
 ## 設計から実装への変更履歴
 

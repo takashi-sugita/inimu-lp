@@ -1,0 +1,39 @@
+# 性能測定専用。データはtmpfsに置き、開発DBには接続しない。
+services:
+  perf-db:
+    image: mysql:8.0.44
+    environment:
+      MYSQL_DATABASE: inimu_db
+      MYSQL_USER: performance_test
+      MYSQL_PASSWORD: performance_test_password
+      MYSQL_ROOT_PASSWORD: performance_test_root_password
+      TZ: Asia/Tokyo
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci", "--default-time-zone=+09:00"]
+    tmpfs:
+      - /var/lib/mysql
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./tests/performance-seed.sql:/docker-entrypoint-initdb.d/02-data.sql:ro
+      - ./db/03-app-grants.sh:/docker-entrypoint-initdb.d/03-app-grants.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root --password=\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+  perf-app:
+    image: inimu-mapper-test-browser-app:latest
+    ports:
+      - "127.0.0.1:18081:8080"
+    environment:
+      DB_HOST: perf-db
+      DB_PORT: 3306
+      DB_NAME: inimu_db
+      DB_USERNAME: performance_test
+      DB_PASSWORD: performance_test_password
+      ADMIN_USERNAME: PerformanceTestAdmin
+      ADMIN_PASSWORD: performance-test-password
+      TZ: Asia/Tokyo
+    depends_on:
+      perf-db:
+        condition: service_healthy

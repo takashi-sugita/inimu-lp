@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inimu.mapper.AdminMapper">
+    <sql id="columns">id, username, password_hash, role, enabled, created_at, updated_at</sql>
+    <select id="findByUsername" resultType="com.inimu.entity.Admin">
+        SELECT <include refid="columns"/> FROM admins WHERE username = #{username} AND enabled = TRUE
+    </select>
+    <select id="findAnyByUsername" resultType="com.inimu.entity.Admin">
+        SELECT <include refid="columns"/> FROM admins WHERE username = #{username}
+    </select>
+    <select id="countAll" resultType="long">SELECT COUNT(*) FROM admins</select>
+    <insert id="insert" parameterType="com.inimu.entity.Admin" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO admins (username, password_hash, role, enabled) VALUES (#{username}, #{passwordHash}, #{role}, #{enabled})
+    </insert>
+</mapper>

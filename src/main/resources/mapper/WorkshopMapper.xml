@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.inimu.mapper.WorkshopMapper">
+    <sql id="columns">id, name, price, duration_minutes, fragrance_choices, selected_fragrances, take_home, location, active, created_at, updated_at</sql>
+    <select id="findActive" resultType="com.inimu.entity.Workshop">
+        SELECT <include refid="columns"/> FROM workshops WHERE active = TRUE ORDER BY id
+    </select>
+    <select id="findById" resultType="com.inimu.entity.Workshop">
+        SELECT <include refid="columns"/> FROM workshops WHERE id = #{id} AND active = TRUE
+    </select>
+    <!-- 確定処理中の無効化を防ぎ、コミットまで有効状態を保つ。 -->
+    <select id="findActiveForUpdate" resultType="com.inimu.entity.Workshop" flushCache="true">
+        SELECT <include refid="columns"/> FROM workshops WHERE id = #{id} AND active = TRUE FOR UPDATE
+    </select>
+</mapper>

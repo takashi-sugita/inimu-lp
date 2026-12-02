@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><title>予約管理 | inimu デモ</title>
+  <link rel="stylesheet" href="/css/style.css?v=43"><link rel="stylesheet" href="/css/admin.css">
+  <script src="/js/admin.js" defer></script>
+</head>
+<body data-admin-page="reservations">
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-header admin-header"><a class="brand" href="/"><img src="/assets/inimu-logo.png" alt="inimu"></a><span>管理画面（学習用）</span><button id="logout" class="secondary" type="button">ログアウト</button></header>
+<main id="main" class="admin-main">
+  <p class="notice">学習用デモの予約データです。実店舗の正式な予約ではありません。</p>
+  <p id="error" class="error" role="alert" tabindex="-1" hidden></p>
+  <button id="retry" class="secondary" type="button" hidden>最新情報を再取得</button>
+  <a id="back-list" class="secondary" href="/admin/reservations" hidden>予約一覧へ戻る</a>
+  <section id="list-view" hidden>
+    <h1>予約一覧</h1>
+    <form id="search-form" class="form-card search-form" novalidate>
+      <div class="field"><label for="search-id">予約ID</label><input id="search-id" name="id" inputmode="numeric" pattern="[0-9]+" placeholder="例：1"></div>
+      <div class="field"><label for="search-date">希望日</label><input id="search-date" name="date" type="date"></div>
+      <div class="field"><label for="sort">並べ替え</label><select id="sort" name="sort"><option value="createdAt">登録日時</option><option value="date">希望日時</option></select></div>
+      <div class="field"><label for="direction">順序</label><select id="direction" name="direction"><option value="desc">降順</option><option value="asc">昇順</option></select></div>
+      <div class="search-actions"><button class="cta" type="submit">検索・並べ替え</button><button id="clear-search" class="secondary" type="button">検索をクリア</button></div>
+    </form>
+    <p id="list-status" role="status" aria-live="polite"></p>
+    <div class="table-scroll" tabindex="0" aria-label="予約一覧表。横スクロールできます。">
+      <table><thead><tr><th>予約ID</th><th>希望日</th><th>希望時刻</th><th>人数</th><th>氏名</th><th>登録日時</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+  <section id="detail-view" hidden>
+    <h1>予約詳細</h1>
+    <div class="form-card"><dl class="admin-details">
+      <dt>予約ID</dt><dd data-field="id"></dd><dt>体験名</dt><dd data-field="workshopName"></dd>
+      <dt>希望日</dt><dd data-field="date"></dd><dt>希望時刻</dt><dd data-field="time"></dd>
+      <dt>人数</dt><dd data-field="people"></dd><dt>氏名</dt><dd data-field="name"></dd>
+      <dt>メール</dt><dd data-field="email"></dd><dt>登録日時</dt><dd data-field="createdAt"></dd>
+      <dt>更新日時</dt><dd data-field="updatedAt"></dd>
+    </dl><div class="actions"><a id="edit-link" class="cta" href="/admin/reservations">編集</a><button id="delete-detail" class="secondary danger" type="button">削除</button><a class="secondary" href="/admin/reservations">一覧へ戻る</a></div></div>
+  </section>
+  <section id="edit-view" hidden>
+    <h1>予約編集</h1>
+    <form id="edit-form" class="form-card" novalidate>
+      <p>予約ID：<span id="edit-id"></span>　体験：<span id="edit-workshop"></span></p>
+      <div class="field"><label for="edit-date">希望日</label><input id="edit-date" name="date" type="date" required aria-describedby="date-error"><p id="date-error" class="error" hidden></p></div>
+      <div class="field"><label for="edit-time">希望時刻</label><input id="edit-time" name="time" type="time" required aria-describedby="time-error"><p id="time-error" class="error" hidden></p></div>
+      <div class="field"><label for="edit-people">人数</label><input id="edit-people" name="people" type="number" min="1" max="10" step="1" required aria-describedby="people-error"><p id="people-error" class="error" hidden></p></div>
+      <div class="field"><label for="edit-name">氏名</label><input id="edit-name" name="name" maxlength="80" required aria-describedby="name-error"><p id="name-error" class="error" hidden></p></div>
+      <div class="field"><label for="edit-email">メール</label><input id="edit-email" name="email" type="email" maxlength="254" required aria-describedby="email-error"><p id="email-error" class="error" hidden></p></div>
+      <div class="actions"><button class="cta" type="submit">更新する</button><a id="cancel-edit" class="secondary" href="/admin/reservations">取消</a></div>
+    </form>
+  </section>
+  <noscript>管理画面にはJavaScriptが必要です。</noscript>
+</main>
+</body></html>

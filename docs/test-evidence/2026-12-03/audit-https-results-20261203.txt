@@ -1,0 +1,1 @@
+﻿TC-060 PASS: direct HTTPS self-signed dedicated app returned Secure, HttpOnly, SameSite=Lax; sensitive API responses no-store

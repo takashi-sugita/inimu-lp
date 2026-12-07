@@ -1,0 +1,1 @@
+﻿TC-038 PASS: all public detail fields match DB including JST timestamps

@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$projectName = 'inimu-init-check'
+$projectName = 'inimu-test-init-check'
 $composeFile = 'compose.init-test.yaml'
 function Snapshot {
     $sql = "SELECT COUNT(*),COUNT(DISTINCT draft_token),SHA2(GROUP_CONCAT(CONCAT_WS('|',id,workshop_id,``date``,``time``,people,name,email,draft_token) ORDER BY id SEPARATOR '#'),256) FROM reservations"

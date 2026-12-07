@@ -1,4 +1,5 @@
 # 性能測定専用。データはtmpfsに置き、開発DBには接続しない。
+name: inimu-test-performance
 services:
   perf-db:
     image: mysql:8.0.44
@@ -22,7 +23,8 @@ services:
       retries: 20
       start_period: 30s
   perf-app:
-    image: inimu-mapper-test-browser-app:latest
+    image: inimu-test-app:local
+    pull_policy: never
     ports:
       - "127.0.0.1:18081:8080"
     environment:

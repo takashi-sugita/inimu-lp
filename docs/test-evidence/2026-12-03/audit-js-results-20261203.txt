@@ -1,0 +1,76 @@
+﻿TAP version 13
+# Subtest: general form with valid native flag submits 65 local characters and displays server rejection
+ok 1 - general form with valid native flag submits 65 local characters and displays server rejection
+  ---
+  duration_ms: 21.870671
+  type: 'test'
+  ...
+# Subtest: admin form with valid native flag submits 65 local characters and displays server rejection
+ok 2 - admin form with valid native flag submits 65 local characters and displays server rejection
+  ---
+  duration_ms: 104.084117
+  type: 'test'
+  ...
+# Subtest: empty list displays a zero-results message
+ok 3 - empty list displays a zero-results message
+  ---
+  duration_ms: 21.782409
+  type: 'test'
+  ...
+# Subtest: missing detail shows an error and a link back to the list
+ok 4 - missing detail shows an error and a link back to the list
+  ---
+  duration_ms: 7.18045
+  type: 'test'
+  ...
+# Subtest: invalid search ID and invalid date show corrective messages
+ok 5 - invalid search ID and invalid date show corrective messages
+  ---
+  duration_ms: 11.147047
+  type: 'test'
+  ...
+# Subtest: missing completed reservation displays the input guidance
+ok 6 - missing completed reservation displays the input guidance
+  ---
+  duration_ms: 9.185503
+  type: 'test'
+  ...
+# Subtest: deleting an already removed record displays failure and never reports success
+ok 7 - deleting an already removed record displays failure and never reports success
+  ---
+  duration_ms: 7.404011
+  type: 'test'
+  ...
+# Subtest: updating a deleted record displays error and return guidance
+ok 8 - updating a deleted record displays error and return guidance
+  ---
+  duration_ms: 63.392832
+  type: 'test'
+  ...
+# Subtest: successful delete reloads the list and removes the row
+ok 9 - successful delete reloads the list and removes the row
+  ---
+  duration_ms: 7.366969
+  type: 'test'
+  ...
+# Subtest: TOP renders every plan field from the API
+ok 10 - TOP renders every plan field from the API
+  ---
+  duration_ms: 20.27633
+  type: 'test'
+  ...
+# Subtest: expired management session leads to login
+ok 11 - expired management session leads to login
+  ---
+  duration_ms: 6.80445
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 292.361992

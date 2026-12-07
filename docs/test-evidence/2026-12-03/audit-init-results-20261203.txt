@@ -1,0 +1,2 @@
+﻿TC-065 PASS: 3 tables, 1 workshop, 5 reservations, 1 admin
+TC-066 PASS: app restart leaves all three table snapshots unchanged

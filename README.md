@@ -17,6 +17,16 @@
 
 ルートのHTML・CSS・JS・画像を原本として、Mavenビルド時にSpring Bootへコピーします。管理画面のHTMLは `src/main/resources/admin/` に置き、認可されたURLから配信します。GitHub PagesにはJava・DBがないためAPIと管理者ログインは動作せず、体験情報を取得できない場合は予約ボタンが無効になります。Pages上の管理者ログインリンクも利用できません。
 
+### フォルダの見方（提出・テスト）
+
+- **アプリ本体**：ルートの HTML、`css/`、`js/`、`assets/`、`src/main/`、`db/`、`pom.xml`、`Dockerfile`、`compose.yaml`。ビルドや起動に使います。
+- **テスト用**：`tests/`、`src/test/`、ルートの `compose.test.yaml`、`compose.init-test.yaml`、`compose.performance.yaml`、`compose.audit-*.yaml`。Compose ファイルはテスト環境の設定です。
+- **提出・設計資料**：`docs/` の仕様書、設計書、テスト報告書。`inimu_wireframe/` は設計時の画像資料です。
+- **テストの証跡**：`docs/test-evidence/2026-12-03/` に追加確認の結果をまとめています。
+- **自動生成・ローカル用**：`target/` は Maven の生成物、`debug.log` はログ、`.env` は各自の秘密情報を含む設定です。いずれも Git の対象外です。`.env.example` は設定例です。
+
+ルートのテスト用 Compose ファイルは、既存のテスト手順や相対パスとの互換性のため、そのまま置いています。Docker のデータは通常このフォルダ内ではなく Docker ボリュームに保存されます。停止・削除は対象のデータを確認してから行ってください。
+
 ### 主なディレクトリ
 
 - `src/main/java/`：API、認証、サービス、DBアクセス。
@@ -79,18 +89,18 @@ API一覧、リクエスト・レスポンス、CSRF・認証、検証条件は 
 
 ```powershell
 # Java / MockMvc / MySQL。開発DBとは別の一時MySQLを使用。
-docker compose -p inimu-mapper-test -f compose.test.yaml run --rm tests
+docker compose -f compose.test.yaml run tests
 
 # JavaScript（Node.js 18以降）
 node --test tests/sample-generator.test.cjs tests/reserve-ui.test.cjs tests/booking-flow.test.cjs tests/plan-ui.test.cjs tests/admin-ui.test.cjs
 ```
 
-HTTP結合テストは `docker compose -p inimu-mapper-test -f compose.test.yaml up -d --build browser-app` で専用アプリを起動してから、`powershell -NoProfile -ExecutionPolicy Bypass -File tests/step10-api.ps1` と `powershell -NoProfile -ExecutionPolicy Bypass -File tests/step11-api.ps1` を実行します。専用アプリはlocalhost:18080を使用します。一時DBは停止すると初期化され、開発DBとは別です。
+HTTP結合テストの前に `powershell -NoProfile -File tests/test-image-freshness.ps1` で共通イメージの存在・鮮度を確認します。存在しない、鮮度が不明、またはソース・ビルド条件に変更がある場合は `powershell -NoProfile -File tests/test-image-freshness.ps1 -Build` でビルドします。外部ベースイメージ・依存先の更新は鮮度確認の対象外です。次に `docker compose -f compose.test.yaml up -d --no-build browser-app` で専用アプリを起動し、`powershell -NoProfile -ExecutionPolicy Bypass -File tests/step10-api.ps1` と `powershell -NoProfile -ExecutionPolicy Bypass -File tests/step11-api.ps1` を実行します。通常テストのComposeプロジェクトは `inimu-test`、共通イメージは `inimu-test-app:local`、専用アプリはlocalhost:18080です。一時DBは停止すると内容が失われ、開発DBとは別です。リソースの削除前には対象を示し、利用者の承認を得ます。
 
 初期データの再起動テストは専用の名前付きボリュームを使います。初回は対象プロジェクト・ボリュームが未使用であることを確認してください。テストは専用DBだけを再起動し、ボリュームは削除しません。
 
 ```powershell
-docker compose -p inimu-init-check -f compose.init-test.yaml up -d --wait
+docker compose -f compose.init-test.yaml up -d --wait
 powershell -NoProfile -ExecutionPolicy Bypass -File tests/init-restart.ps1
 ```
 
@@ -99,8 +109,8 @@ F003-10・19は上記の専用アプリ起動後、`powershell -NoProfile -Execu
 性能測定は専用の一時DBに100件を投入し、localhost:18081を使用します。
 
 ```powershell
-docker compose -p inimu-mapper-test -f compose.test.yaml build browser-app
-docker compose -p inimu-performance -f compose.performance.yaml up -d --wait
+powershell -NoProfile -File tests/test-image-freshness.ps1
+docker compose -f compose.performance.yaml up -d --wait --no-build
 powershell -NoProfile -ExecutionPolicy Bypass -File tests/performance.ps1
 ```
 

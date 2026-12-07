@@ -1,0 +1,2 @@
+﻿TC-059 idle_seconds=1810 admin_status=401 draft_status=404
+TC-059 PASS: original authenticated session and draft expired

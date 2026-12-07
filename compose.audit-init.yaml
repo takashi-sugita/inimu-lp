@@ -1,0 +1,38 @@
+name: inimu-test-init
+services:
+  test-db:
+    image: mysql:8.0.44
+    environment:
+      MYSQL_DATABASE: inimu_db
+      MYSQL_USER: mapper_test
+      MYSQL_PASSWORD: mapper_test_password
+      MYSQL_ROOT_PASSWORD: mapper_test_root_password
+      TZ: Asia/Tokyo
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci", "--default-time-zone=+09:00"]
+    tmpfs: ["/var/lib/mysql"]
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/data.sql:/docker-entrypoint-initdb.d/02-data.sql:ro
+      - ./db/03-app-grants.sh:/docker-entrypoint-initdb.d/03-app-grants.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root --password=\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+  test-app:
+    image: inimu-test-app:local
+    pull_policy: never
+    ports: ["127.0.0.1:18082:8080"]
+    environment:
+      DB_HOST: test-db
+      DB_PORT: 3306
+      DB_NAME: inimu_db
+      DB_USERNAME: mapper_test
+      DB_PASSWORD: mapper_test_password
+      ADMIN_USERNAME: InitialTestAdmin
+      ADMIN_PASSWORD: initial-test-password
+      TZ: Asia/Tokyo
+    depends_on:
+      test-db:
+        condition: service_healthy

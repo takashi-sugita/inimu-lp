@@ -1,0 +1,1 @@
+﻿TC-037 PASS: empty dedicated DB returns HTTP 200 and []

@@ -1,0 +1,4 @@
+services:
+  perf-app:
+    image: inimu-test-app:local
+    pull_policy: never

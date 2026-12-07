@@ -1,0 +1,26 @@
+name: inimu-test-tls
+services:
+  tls-app:
+    image: inimu-test-app:local
+    pull_policy: never
+    ports: ["127.0.0.1:18443:8080"]
+    networks: [audit-network]
+    volumes:
+      - ./target/audit-tls/test-keystore.p12:/tls/test-keystore.p12:ro
+    environment:
+      DB_HOST: test-db
+      DB_PORT: 3306
+      DB_NAME: inimu_db
+      DB_USERNAME: mapper_test
+      DB_PASSWORD: mapper_test_password
+      ADMIN_USERNAME: InitialTestAdmin
+      ADMIN_PASSWORD: initial-test-password
+      SERVER_SSL_KEY_STORE: file:/tls/test-keystore.p12
+      SERVER_SSL_KEY_STORE_TYPE: PKCS12
+      SERVER_SSL_KEY_STORE_PASSWORD: audit-local-only
+      SERVER_SSL_KEY_ALIAS: inimu-audit
+      TZ: Asia/Tokyo
+networks:
+  audit-network:
+    external: true
+    name: inimu-test_default

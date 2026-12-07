@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$projectName = 'inimu-mapper-test'
+$projectName = 'inimu-test'
 $composeFile = 'compose.test.yaml'
 function DatabaseSnapshot {
     $sql = "SET SESSION group_concat_max_len=1048576; SELECT COUNT(*),SHA2(COALESCE(GROUP_CONCAT(CONCAT_WS('|',id,workshop_id,``date``,``time``,people,name,email,draft_token,version,created_at,updated_at) ORDER BY id SEPARATOR '#'),''),256) FROM reservations"
@@ -9,7 +9,7 @@ function DatabaseSnapshot {
 }
 $before = DatabaseSnapshot
 $mount = "type=bind,source=$((Get-Location).Path),target=/workspace,readonly"
-docker run --rm --network inimu-mapper-test_default --mount $mount -w /workspace node:22 node tests/f003-live-integration.cjs
+docker run --label com.inimu.test-purpose=f003 --network inimu-test_default --mount $mount -w /workspace node:22 node tests/f003-live-integration.cjs
 if ($LASTEXITCODE -ne 0) { throw 'Sample button integration test failed' }
 $after = DatabaseSnapshot
 if ($before -ne $after) { throw "Database content changed: $before -> $after" }

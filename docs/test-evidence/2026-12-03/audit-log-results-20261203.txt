@@ -1,0 +1,7 @@
+﻿PASS token-or-cookie canaries absent from inspected logs
+PASS configured-secret-values canaries absent from inspected logs
+PASS test-password canaries absent from inspected logs
+PASS test-db-credentials canaries absent from inspected logs
+PASS synthetic-name-or-email canaries absent from inspected logs
+SCOPE email-shaped log matches=0 (values omitted; may include non-personal examples)
+SCOPE nine dedicated application/DB container logs and three local host/debug log files; matches=0; historical and untested data are not exhaustively proven absent

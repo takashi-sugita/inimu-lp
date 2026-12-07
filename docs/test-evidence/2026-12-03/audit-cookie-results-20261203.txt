@@ -1,0 +1,2 @@
+﻿TC-060 partial PASS: HTTP session cookie HttpOnly/SameSite=Lax, CSRF response no-store
+TC-060 HTTPS Secure attribute not tested: HTTPS environment unavailable

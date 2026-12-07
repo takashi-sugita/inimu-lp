@@ -1,0 +1,2 @@
+﻿TC-003: isolated DB network failure returned 500
+TC-003: DB network restored and HTTP 200

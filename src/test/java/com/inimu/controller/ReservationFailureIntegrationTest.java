@@ -81,5 +81,6 @@ class ReservationFailureIntegrationTest {
         reset(mapper);
         mvc.perform(post("/api/reservations").session(browser.session()).header("X-CSRF-TOKEN", browser.csrf())
                 .contentType(MediaType.APPLICATION_JSON).content(requestBody(browser))).andExpect(status().isCreated());
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM reservations WHERE draft_token = ?", Integer.class, browser.token())).isEqualTo(1);
     }
 }

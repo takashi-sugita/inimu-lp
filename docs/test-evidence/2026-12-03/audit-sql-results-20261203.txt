@@ -1,0 +1,2 @@
+﻿TC-052/063 invalid query inputs returned 400
+TC-052/063 PASS: all three dedicated DB tables unchanged

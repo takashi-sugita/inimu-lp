@@ -1,0 +1,4 @@
+﻿TC-001 all API fields match DB
+TC-002 real HTTP 200 and empty array
+TC-017 inactive workshop 400 and reservation count unchanged
+Dedicated workshop restored active=1

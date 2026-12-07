@@ -1,4 +1,5 @@
 # 開発DBとは別コンテナでMapperを検証する。外部ポートは公開しない。
+name: inimu-test
 services:
   test-db:
     image: mysql:8.0.44
@@ -40,7 +41,12 @@ services:
         condition: service_healthy
     command: ["mvn", "-B", "test"]
   browser-app:
-    build: .
+    image: inimu-test-app:local
+    build:
+      context: .
+      labels:
+        com.inimu.source-sha256: ${INIMU_TEST_SOURCE_SHA:-unverified}
+    pull_policy: never
     ports:
       - "127.0.0.1:18080:8080"
     environment:

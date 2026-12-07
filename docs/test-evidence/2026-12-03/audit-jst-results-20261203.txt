@@ -1,0 +1,1 @@
+﻿TC-072 PASS: MySQL JST, API +09:00, update timestamp advances and matches DB

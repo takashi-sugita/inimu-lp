@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Email validity audit</title><body><pre id="result">pending</pre><script>
+const input = document.createElement('input'); input.type='email'; input.required=true; input.maxLength=254;
+const results = [63,64,65,242,243].map(n => { input.value='a'.repeat(n)+'@example.com'; return {local:n,total:input.value.length,typeMismatch:input.validity.typeMismatch,tooLong:input.validity.tooLong,valid:input.validity.valid}; });
+document.querySelector('#result').textContent = JSON.stringify({userAgent:navigator.userAgent,method:'programmatic value assignment, not typed input',results});
+</script></body></html>

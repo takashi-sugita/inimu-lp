@@ -21,7 +21,10 @@
 
 - **アプリ本体**：ルートの HTML、`css/`、`js/`、`assets/`、`src/main/`、`db/`、`pom.xml`、`Dockerfile`、`compose.yaml`。ビルドや起動に使います。
 - **テスト用**：`tests/`、`src/test/`、ルートの `compose.test.yaml`、`compose.init-test.yaml`、`compose.performance.yaml`、`compose.audit-*.yaml`。Compose ファイルはテスト環境の設定です。
-- **提出・設計資料**：`docs/` の仕様書、設計書、テスト報告書。`inimu_wireframe/` は設計時の画像資料です。
+- **設計資料** docs/  
+  仕様書：inimu_db_design_v1_0.docx  
+  DB設計書：inimu_functional_spec_v1_2.docx  
+  テスト報告書：inimu_test_report_v1_0.xlsx
 - **テストの証跡**：`docs/test-evidence/2026-12-03/` に追加確認の結果をまとめています。
 - **自動生成・ローカル用**：`target/` は Maven の生成物、`debug.log` はログ、`.env` は各自の秘密情報を含む設定です。いずれも Git の対象外です。`.env.example` は設定例です。
 
